@@ -1,0 +1,28 @@
+includes:
+    - vendor/phpstan/phpstan-phpunit/extension.neon
+    - vendor/phpstan/phpstan-phpunit/rules.neon
+
+parameters:
+    level: max
+    phpVersion: 80300
+    paths:
+        - src
+        - tests
+        - reactor-post-types-taxonomies.php
+    excludePaths:
+        # In-memory stand-ins for WordPress functions, which would clash
+        # with the WordPress stubs below.
+        - tests/Support/wp-stubs.php
+        - tests/cache
+    bootstrapFiles:
+        - vendor/php-stubs/wordpress-stubs/wordpress-stubs.php
+    ignoreErrors:
+        # The hooks bridge hands the built args to WordPress. The builders
+        # guarantee the documented array shapes, which the tests in
+        # tests/PostTypes, tests/Taxonomies and tests/Meta verify, but the
+        # shapes cannot be inferred statically through Args_Builder.
+        -
+            identifier: argument.type
+            message: '#^Parameter \#\d \$args of function register_(post_type|taxonomy|post_meta|term_meta) expects array\{#'
+            path: src/Hooks/*
+            count: 4

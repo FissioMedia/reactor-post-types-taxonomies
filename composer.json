@@ -1,0 +1,19 @@
+{
+    "name": "fissiomedia/reactor-post-types-taxonomies",
+    "description": "Fluid builders for registering custom post types and taxonomies.",
+    "type": "wordpress-plugin",
+    "license": "GPL-3.0-or-later",
+    "require": {
+        "php": ">=8.3"
+    },
+    "scripts": {
+        "test": "phpunit",
+        "analyse": "phpstan analyse --memory-limit=1G"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^12.2",
+        "phpstan/phpstan": "^2.1",
+        "php-stubs/wordpress-stubs": "^7.1",
+        "phpstan/phpstan-phpunit": "^2.1"
+    }
+}
